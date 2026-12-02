@@ -161,6 +161,20 @@ export function Settings({
         {folderField('Calendar items you add go to', 'calendarFile')}
 
         <label className="field">
+          <span>Text width (px, 0 = fill the window)</span>
+          <input
+            type="number"
+            min={0}
+            step={20}
+            defaultValue={c.textWidth}
+            onBlur={(e) => {
+              const n = Math.max(0, Math.floor(Number(e.target.value) || 0));
+              if (n !== c.textWidth) ctx.setConfig({ textWidth: n });
+            }}
+          />
+        </label>
+
+        <label className="field">
           <span>Empty the trash after (days, 0 = never)</span>
           <input
             type="number"

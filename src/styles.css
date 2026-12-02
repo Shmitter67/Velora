@@ -517,7 +517,8 @@ code {
   min-height: 0;
 }
 .doc {
-  max-width: 820px;
+  /* Set per vault in Settings; "none" fills the window. */
+  max-width: var(--text-width, none);
   margin: 0 auto;
   padding: 22px 28px 40vh;
 }

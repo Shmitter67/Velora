@@ -55,7 +55,7 @@ A vault is an ordinary folder. Nothing is required in it.
 | `**/*.md` | Notes. Standard Markdown, GFM tables, task lists, YAML frontmatter, `[[wikilinks]]`, `![[image.png]]` embeds |
 | `**/*.html` | Pages, rendered live in a sandbox |
 | `_velora/attachments/` | Where pasted images are saved (configurable) |
-| `_velora/config.json` | Per-vault settings: theme, accent, attachments folder, HTML network access |
+| `_velora/config.json` | Per-vault settings: colours, text width (`textWidth`, 0 = fill the window), folders, HTML network access |
 | `_velora/style.css` | Optional CSS applied to the app when this vault is open |
 | `_velora/storage/` | `localStorage` data of HTML pages, one JSON file per page |
 | `_velora/trash/` | Deleted files and folders, named `<UTC timestamp>-<name>`. Emptied after 30 days (configurable) |

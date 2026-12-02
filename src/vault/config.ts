@@ -23,6 +23,8 @@ export interface VaultConfig {
   htmlNetwork: boolean;
   /** Show the system folder (settings, pasted images, trash) in the file list. */
   showSystem: boolean;
+  /** Widest the text column gets, in pixels. 0 fills the window. Images can't be wider than the column. */
+  textWidth: number;
 }
 
 export const DEFAULT_CONFIG: VaultConfig = {
@@ -35,6 +37,7 @@ export const DEFAULT_CONFIG: VaultConfig = {
   trashDays: 30,
   htmlNetwork: false,
   showSystem: false,
+  textWidth: 0,
 };
 
 export async function loadConfig(fs: VaultFS): Promise<{ config: VaultConfig; css: string }> {
@@ -96,6 +99,8 @@ export function applyConfig(config: VaultConfig, css: string) {
   if (config.theme === 'system') delete root.dataset.theme;
   else root.dataset.theme = config.theme;
   root.style.setProperty('--accent', isHex(config.accent) ? config.accent : DEFAULT_CONFIG.accent);
+  const width = Number(config.textWidth) || 0;
+  root.style.setProperty('--text-width', width > 0 ? `${Math.max(320, width)}px` : 'none');
 
   // A custom background picks its own text colour: whichever of dark or light ink reads better on it.
   // Panels, borders and muted text are all mixed from these two in the stylesheet.
