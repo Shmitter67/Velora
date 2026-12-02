@@ -4,6 +4,20 @@ A browser app that turns any folder into a workspace for notes, tables, images a
 There is no backend: the app reads and writes the folder directly, so anything else that can
 edit files (an AI agent, a sync client, another editor) works on the same content.
 
+## Principles
+
+Keep to these when changing the app:
+
+- **The vault folder is the only storage.** No backend, database or cloud API. The folder is
+  synced by whatever the user likes, and the app works anywhere that folder exists.
+- **Content is plain files, in whatever format fits it.** Markdown for notes, HTML for pages,
+  `.canvas`, CSV, images, and more as needed. Nothing is locked in a format only Velora can read,
+  so a person, an agent or another program can open and edit any of it.
+- **App files live in `_velora/`.** Settings, attachments, page storage and trash stay in that one
+  hidden folder, out of the user's way.
+- **Moves and renames rewrite links.** A file's path is never hard-coded: moving or renaming a file
+  in the app updates every link and setting that points to it.
+
 ## Run it
 
 ```powershell
