@@ -1,0 +1,13 @@
+{
+  "name": "Velora",
+  "short_name": "Velora",
+  "description": "A folder-backed workspace for notes, tables, images and HTML pages.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#1f2430",
+  "theme_color": "#1f2430",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
