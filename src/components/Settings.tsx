@@ -161,7 +161,7 @@ export function Settings({
         {folderField('Calendar items you add go to', 'calendarFile')}
 
         <label className="field">
-          <span>Text width (px, 0 = fill the window)</span>
+          <span>Text width (px, 0 = automatic)</span>
           <input
             type="number"
             min={0}

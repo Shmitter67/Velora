@@ -201,6 +201,19 @@ function RichEditor({
     if (editor) ctxRef.current.setCanvas(path, isCanvas);
   }, [editor, isCanvas, path]);
 
+  // Resized pictures may be wider than the text column, up to the width of the pane.
+  // The pane's usable width is kept in --pane-w for the stylesheet and the resize handle.
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const set = () => el.style.setProperty('--pane-w', `${Math.max(200, el.clientWidth - 48)}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [editor]);
+
   if (!editor) return null;
 
   return (
@@ -217,7 +230,7 @@ function RichEditor({
           e.target.value = '';
         }}
       />
-      <div className="doc-scroll">
+      <div className="doc-scroll" ref={scrollRef}>
         <div className="doc">
           {parts.front !== null && (
             <details className="front">

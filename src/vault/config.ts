@@ -23,7 +23,7 @@ export interface VaultConfig {
   htmlNetwork: boolean;
   /** Show the system folder (settings, pasted images, trash) in the file list. */
   showSystem: boolean;
-  /** Widest the text column gets, in pixels. 0 fills the window. Images can't be wider than the column. */
+  /** Widest the text column gets, in pixels. 0 is automatic: wider on wide screens, always centred. */
   textWidth: number;
 }
 
@@ -100,7 +100,8 @@ export function applyConfig(config: VaultConfig, css: string) {
   else root.dataset.theme = config.theme;
   root.style.setProperty('--accent', isHex(config.accent) ? config.accent : DEFAULT_CONFIG.accent);
   const width = Number(config.textWidth) || 0;
-  root.style.setProperty('--text-width', width > 0 ? `${Math.max(320, width)}px` : 'none');
+  if (width > 0) root.style.setProperty('--text-width', `${Math.max(320, width)}px`);
+  else root.style.removeProperty('--text-width');
 
   // A custom background picks its own text colour: whichever of dark or light ink reads better on it.
   // Panels, borders and muted text are all mixed from these two in the stylesheet.

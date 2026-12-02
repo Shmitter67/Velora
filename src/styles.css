@@ -517,8 +517,8 @@ code {
   min-height: 0;
 }
 .doc {
-  /* Set per vault in Settings; "none" fills the window. */
-  max-width: var(--text-width, none);
+  /* Set per vault in Settings. Automatic: 820px, growing with wide screens to 1400px. */
+  max-width: var(--text-width, clamp(820px, 55vw, 1400px));
   margin: 0 auto;
   padding: 22px 28px 40vh;
 }
@@ -609,6 +609,7 @@ code {
   display: inline-block;
   max-width: 100%;
   line-height: 0;
+  /* margin-left is set per picture: a resized one wider than the column is centred on it. */
   vertical-align: middle;
   cursor: grab;
 }
@@ -625,6 +626,15 @@ code {
   opacity: 0;
   transition: opacity 0.12s;
   touch-action: none;
+}
+.img-wrap.sized {
+  max-width: var(--pane-w, 100%);
+}
+.float-box .img-wrap,
+.prose td .img-wrap,
+.prose th .img-wrap {
+  margin-left: 0 !important;
+  max-width: 100%;
 }
 .img-wrap:hover .img-handle,
 .img-wrap.ProseMirror-selectednode .img-handle,

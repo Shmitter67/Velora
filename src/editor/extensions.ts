@@ -70,6 +70,17 @@ export const VaultImage = Image.extend<{ resolve: Resolve } & Record<string, any
         img.alt = n.attrs.alt ?? '';
         img.title = n.attrs.title ?? '';
         img.style.width = n.attrs.width ? `${n.attrs.width}px` : '';
+        place(n.attrs.width);
+      };
+      // A picture given a width may be wider than the text column (up to the pane). It then
+      // stays centred on the column, spilling out evenly on both sides. One that isn't resized
+      // keeps to the column.
+      const place = (w: number | null) => {
+        wrap.classList.toggle('sized', !!w);
+        // An explicit width: left to size itself, the wrapper would shrink to the room the
+        // negative margin leaves, squeezing the picture.
+        wrap.style.width = w ? `${w}px` : '';
+        wrap.style.marginLeft = w ? `min(0px, calc((100% - min(${w}px, var(--pane-w, 100%))) / 2))` : '';
       };
       show(node);
 
@@ -94,12 +105,21 @@ export const VaultImage = Image.extend<{ resolve: Resolve } & Record<string, any
         e.stopPropagation();
         const startX = e.clientX;
         const startWidth = img.getBoundingClientRect().width;
-        const max = (wrap.closest('.ProseMirror') as HTMLElement | null)?.clientWidth ?? 4000;
+        const pane = wrap.closest('.doc-scroll') as HTMLElement | null;
+        const max = pane ? pane.clientWidth - 48 : 4000;
         let width = Math.round(startWidth);
         wrap.classList.add('resizing');
+        const col = (wrap.parentElement ?? wrap).getBoundingClientRect();
+        const grab = startX - img.getBoundingClientRect().right; // keep the handle under the pointer
         const move = (ev: PointerEvent) => {
-          width = Math.max(20, Math.min(max, Math.round(startWidth + ev.clientX - startX)));
+          // Within the column a picture grows to the right. Past it, the picture is centred on
+          // the column and grows on both sides, so its right edge is half its width from the centre.
+          const right = ev.clientX - grab;
+          const narrow = startWidth <= col.width ? startWidth + ev.clientX - startX : right - col.left;
+          const w = narrow <= col.width ? narrow : 2 * (right - (col.left + col.width / 2));
+          width = Math.max(20, Math.min(max, Math.round(w)));
           img.style.width = `${width}px`;
+          place(width);
           size.textContent = `${width} px`;
         };
         const up = () => {
